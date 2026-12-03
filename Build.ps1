@@ -17,8 +17,9 @@ New-Item -ItemType Directory -Path $output -Force | Out-Null
 $arguments = @('/nologo', '/warnaserror+', '/optimize+', '/platform:anycpu') + $references
 $arguments += '/reference:' + (Join-Path $framework 'System.Xaml.dll')
 $bridge = Join-Path $PSScriptRoot 'ProtonBridge.cs'
+$icon = Join-Path $PSScriptRoot 'assets\proton-remote.ico'
 $exe = Join-Path $output 'ProtonVpnWidget.exe'
-& $compiler @arguments /target:winexe "/out:$exe" $bridge (Join-Path $PSScriptRoot 'Widget.cs')
+& $compiler @arguments /target:winexe "/out:$exe" "/win32icon:$icon" $bridge (Join-Path $PSScriptRoot 'Widget.cs')
 if ($LASTEXITCODE -ne 0) { throw 'Widget compilation failed.' }
 Write-Output 'Widget compiled successfully.'
 

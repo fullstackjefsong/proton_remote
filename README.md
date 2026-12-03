@@ -72,6 +72,13 @@ input, persisted connection data, screenshot capture, or logging. Errors shown
 by the widget are fixed messages, not raw exception details. Proton itself
 continues to manage its existing account and connection information.
 
+## Icon
+
+The taskbar and shortcut icon is a distinctive VPN shield from Mihata, distributed
+under its CC0-equivalent royalty-free terms. The original source and license
+details are recorded in [assets/ICON-LICENSE.md](assets/ICON-LICENSE.md). It is
+not a Proton VPN logo or trademark.
+
 ## Build and tests
 
 ```powershell
